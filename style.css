@@ -1,0 +1,156 @@
+/* ---------- Colors and fonts (change these to restyle the whole game) ---------- */
+:root {
+  --page-bg: #f7f8fa;
+  --game-bg: #ffffff;
+  --text: #1f2933;
+  --muted: #6b7785;
+  --border: #d9dee5;
+  --accent: #2f6fed;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background: var(--page-bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+main {
+  width: min(640px, 92vw);
+  margin: 0 auto;
+  padding: 2rem 0;
+}
+
+h1 {
+  margin: 0 0 0.25rem;
+  font-size: 1.75rem;
+  font-weight: 600;
+}
+
+.hint {
+  margin: 0 0 1.25rem;
+  color: var(--muted);
+}
+
+/* ---------- The game area ---------- */
+#game-area {
+  position: relative;      /* lets words be positioned inside this box */
+  height: 65vh;
+  min-height: 320px;
+  overflow: hidden;        /* hides anything that moves outside the box */
+  background: var(--game-bg);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+/* ---------- A falling word ---------- */
+.word {
+  position: absolute;
+  top: 0;
+  left: 0;
+  padding: 0.25rem 0.6rem;
+  font-size: 1.25rem;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+/* ---------- Milestone 2: typing feedback ---------- */
+
+/* The letters you have already typed on a word */
+.word .typed {
+  color: var(--text);
+  font-weight: 600;
+}
+
+/* The word you are currently locked onto */
+.word.locked {
+  background: #e8f0fe;
+  border-radius: 6px;
+}
+
+/* A wrong letter: the word flashes red */
+.word.wrong,
+.word.wrong .typed {
+  color: #d92d20;
+}
+
+.word.wrong {
+  background: #fdecea;
+}
+
+/* ---------- Milestone 3: lives and game over ---------- */
+
+.top-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+}
+
+.top-bar .hint {
+  margin: 0;
+}
+
+/* The row of life dots */
+#lives {
+  display: flex;
+  gap: 0.4rem;
+}
+
+.life {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #d92d20;/*var(--text);*/
+  border: 2px solid #d92d20;/*var(--text);*/
+}
+
+/* A life you have lost: an empty, faded circle */
+.life.lost {
+  background: transparent;
+  border-color: var(--border);
+}
+
+/* The Game Over screen covers the game area */
+#game-over {
+  position: absolute;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  background: rgba(255, 255, 255, 0.94);
+}
+
+/* The "hidden" attribute must win over display: flex above */
+#game-over[hidden] {
+  display: none;
+}
+
+#game-over h2 {
+  margin: 0;
+  font-size: 1.75rem;
+  font-weight: 600;
+}
+
+#restart-button {
+  padding: 0.6rem 1.5rem;
+  font: inherit;
+  color: #ffffff;
+  background: var(--accent);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+#restart-button:hover {
+  filter: brightness(0.92);
+}
