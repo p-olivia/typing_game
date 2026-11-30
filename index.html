@@ -12,10 +12,11 @@
     <h1>Typing Game</h1>
 
     <div class="top-bar">
-      <p class="hint">Type the falling words before they reach the bottom.</p>
+      <p id="score" aria-live="polite">Score: 0</p>
       <!-- Lives are drawn here by script.js -->
       <div id="lives" aria-label="Lives remaining"></div>
     </div>
+    <p class="hint">Type the falling words before they reach the bottom.</p>
 
     <!-- The game area: falling words are added inside this box by script.js -->
     <div id="game-area">
@@ -23,6 +24,7 @@
       <!-- Game Over screen: hidden until the player runs out of lives -->
       <div id="game-over" hidden>
         <h2>Game Over</h2>
+        <p id="final-score" aria-live="polite"></p>
         <button id="restart-button" type="button">Restart</button>
       </div>
 

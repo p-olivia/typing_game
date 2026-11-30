@@ -67,11 +67,11 @@ To test any milestone, open `index.html` in your browser (double-click it, or ri
 
 **Goal:** the game gets harder the longer you survive.
 
-- [ ] Split the word list into three tiers: short, medium, and long words
-- [ ] Track how long the current game has lasted
-- [ ] Words fall faster as time goes on
-- [ ] Early in the game only short words appear, then medium words join in, then long words
-- [ ] Restart resets the difficulty back to the beginning
+- [x] Split the word list into three tiers: short, medium, and long words
+- [x] Track how long the current game has lasted
+- [x] Words fall faster as time goes on, up to a playable maximum
+- [x] Early in the game only short words appear, then medium words join in, then long words
+- [x] Restart resets the difficulty back to the beginning
 
 **How to test:** play for a minute or two and notice words getting faster and longer. To test quickly, temporarily shorten the time thresholds in `script.js`, then change them back.
 
@@ -93,11 +93,11 @@ To test any milestone, open `index.html` in your browser (double-click it, or ri
 
 ---
 
-## Version 2 Ideas (not part of the first version)
+## Additional Ideas
 
-Add these only after Milestone 5 is done. Each one can become its own small milestone.
+Each one can become its own small milestone.
 
-- [ ] Score counter (the easiest one to add first)
+- [x] Score counter (10 points per letter when a word is completed)
 - [ ] High score saved in the browser
 - [ ] Start screen
 - [ ] Sound effects

@@ -18,6 +18,7 @@ Words fall from the top of the screen at random horizontal positions. The player
 - If a word reaches the bottom, the player loses one of 3 lives.
 - When all lives are gone, the game ends.
 - The longer the player survives, the faster the words fall and the harder the words get.
+- Completing a word awards 10 points per letter, and the final score appears when the game ends.
 
 ## The Three Must-Have Features
 
@@ -45,8 +46,8 @@ Words fall from the top of the screen at random horizontal positions. The player
 - **Spawning:** a timer adds a new word at a random horizontal position every couple of seconds.
 - **Typing:** a `keydown` listener reads each key press. If no word is locked, it looks for a falling word starting with that letter. If one is locked, it checks whether the key is the next correct letter.
 - **Lives:** when a word passes the bottom, it is removed and the life counter goes down. At 0, the loop stops and the Game Over screen appears.
-- **Difficulty:** the game tracks elapsed time. Speed is calculated from that time, and the word tier used for spawning changes at set time thresholds.
-- **Word list:** three arrays of words (short, medium, long) stored in `script.js`.
+- **Difficulty:** the game tracks elapsed time. Words start at 60 pixels per second and speed up by 0.70 pixels per second for each second survived, up to 150. Medium words join at 30 seconds and long words at 60 seconds.
+- **Word list:** three time-gated groups of words (short, medium, long) stored in `script.js`.
 
 **Approach to building:**
 - Follow `ROADMAP.md`, one milestone at a time.
@@ -57,7 +58,6 @@ Words fall from the top of the screen at random horizontal positions. The player
 
 These are not part of the first version.
 
-- Score counter (easiest to add first)
 - High score saved in the browser (using `localStorage`)
 - Start screen
 - Sound effects

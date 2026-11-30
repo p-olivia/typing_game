@@ -1,22 +1,34 @@
 // ============================================================
-// Typing Game - Milestone 3: lives and game over
+// Typing Game - score, lives, and rising difficulty
 // ============================================================
 
 // ---------- 1. Settings ----------
-const FALL_SPEED = 60;       // how fast words fall, in pixels per second
+const START_FALL_SPEED = 60; // starting fall speed, in pixels per second
+const SPEED_INCREASE = 0.70; // extra pixels per second for each second survived
+const MAX_FALL_SPEED = 150;  // keep words playable even in a long game
 const SPAWN_INTERVAL = 2;    // seconds between new words
 const MAX_LIVES = 3;         // how many lives you start with
 
-// A small starter list of short words (more words and tiers come later)
-const WORDS = [
-  "cat", "dog", "sun", "run", "map", "red", "box", "pen",
-  "cup", "hat", "sky", "tree", "book", "fish", "moon", "star"
+// Harder word groups become available as the player survives longer.
+const WORD_TIERS = [
+  { unlockAt: 0, words: [
+    "cat", "dog", "sun", "run", "map", "red", "box", "pen",
+    "cup", "hat", "sky", "fish", "moon", "star"
+  ] },
+  { unlockAt: 30, words: [
+    "tree", "book", "green", "light", "quick", "small", "sound", "water"
+  ] },
+  { unlockAt: 60, words: [
+    "planet", "bright", "keyboard", "practice", "triangle", "wonderful"
+  ] }
 ];
 
 // ---------- 2. Grab things from the page ----------
 const gameArea = document.getElementById("game-area");
 const livesDisplay = document.getElementById("lives");
+const scoreDisplay = document.getElementById("score");
 const gameOverScreen = document.getElementById("game-over");
+const finalScoreDisplay = document.getElementById("final-score");
 const restartButton = document.getElementById("restart-button");
 
 // ---------- 3. Game state (what the game remembers) ----------
@@ -28,15 +40,22 @@ let lockedWord = null;   // the word you are currently typing (or null if none)
 let spawnTimer = 0;      // counts seconds until the next word appears
 let lastTime = 0;        // time of the previous frame, for smooth movement
 let lives = MAX_LIVES;   // lives you have left
+let score = 0;           // points earned by finishing words
+let gameTime = 0;        // seconds survived in this game
 let gameOver = false;    // true once you run out of lives
 
 // ---------- 4. Pick a random word ----------
 // We try not to pick a word that starts with the same letter as a word
 // already on screen, so it is clear which word you are aiming at.
 function pickRandomWord() {
+  // Make every tier up to the current time available.
+  const availableWords = WORD_TIERS
+    .filter(function (tier) { return gameTime >= tier.unlockAt; })
+    .flatMap(function (tier) { return tier.words; });
+
   let word = "";
   for (let attempt = 0; attempt < 10; attempt++) {
-    word = WORDS[Math.floor(Math.random() * WORDS.length)];
+    word = availableWords[Math.floor(Math.random() * availableWords.length)];
     const letterInUse = fallingWords.some(function (w) {
       return w.text[0] === word[0];
     });
@@ -112,6 +131,11 @@ function drawLives() {
   livesDisplay.innerHTML = html;
 }
 
+// Update the score shown above the game area.
+function drawScore() {
+  scoreDisplay.textContent = "Score: " + score;
+}
+
 // ---------- 10. Lose a life (a word reached the bottom) ----------
 function loseLife() {
   if (gameOver) {
@@ -128,6 +152,7 @@ function loseLife() {
 // ---------- 11. End the game: show the Game Over screen ----------
 function endGame() {
   gameOver = true;
+  finalScoreDisplay.textContent = "Final score: " + score;
   gameOverScreen.hidden = false;
   restartButton.focus();   // so pressing Enter or Space also restarts
 }
@@ -144,11 +169,15 @@ function startGame() {
   lockedWord = null;
   spawnTimer = 0;
   lives = MAX_LIVES;
+  score = 0;
+  gameTime = 0;
   gameOver = false;
 
   // Update what the player sees
   gameOverScreen.hidden = true;
   drawLives();
+  drawScore();
+  finalScoreDisplay.textContent = "";
   spawnWord();
 
   // Start the game loop
@@ -170,6 +199,7 @@ function gameLoop(currentTime) {
 
   // Time for a new word?
   spawnTimer += secondsPassed;
+  gameTime += secondsPassed;
   if (spawnTimer >= SPAWN_INTERVAL) {
     spawnTimer = 0;
     spawnWord();
@@ -178,7 +208,11 @@ function gameLoop(currentTime) {
   // Move every word down. We loop over a copy of the list because
   // words can be removed while we loop.
   fallingWords.slice().forEach(function (word) {
-    word.y += FALL_SPEED * secondsPassed;
+    const fallSpeed = Math.min(
+      START_FALL_SPEED + gameTime * SPEED_INCREASE,
+      MAX_FALL_SPEED
+    );
+    word.y += fallSpeed * secondsPassed;
     drawPosition(word);
 
     // If the bottom of the word reaches the bottom of the box,
@@ -249,6 +283,9 @@ document.addEventListener("keydown", function (event) {
 
   // If the locked word is fully typed, remove it and unlock
   if (lockedWord !== null && lockedWord.typed === lockedWord.text.length) {
+    // Award 10 points per letter so longer completed words score more.
+    score += lockedWord.text.length * 10;
+    drawScore();
     removeWord(lockedWord);
   }
 });
